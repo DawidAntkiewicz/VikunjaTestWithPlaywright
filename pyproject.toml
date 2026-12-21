@@ -1,0 +1,26 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "--base-url=http://localhost:3456",
+    "--browser=chromium",
+    "--tracing=retain-on-failure",
+    "--screenshot=only-on-failure",
+    "--video=retain-on-failure",
+    "--html=report.html",
+    "--self-contained-html",
+    "-ra",
+    "--strict-markers",
+]
+markers = [
+    "smoke: krytyczne, szybkie testy",
+    "regression: pelny zestaw regresji",
+    "ui: testy interfejsu",
+    "api: testy API",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

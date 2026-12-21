@@ -1,0 +1,8 @@
+# Po pierwszej instalacji przypnij wersje: pip freeze | grep -iE "playwright|pytest|requests|dotenv|ruff|axe"
+pytest-playwright
+pytest-xdist
+pytest-html
+requests
+python-dotenv
+axe-playwright-python
+ruff
