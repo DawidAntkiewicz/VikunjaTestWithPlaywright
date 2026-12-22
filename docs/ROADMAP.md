@@ -28,7 +28,7 @@ Jeśli kontener nie startuje, zacznij od `docker compose logs vikunja`. Plik com
 ## Etap 2. Fundament (sesja 2)
 
 Zadania:
-1. `api_client/`: klasa klienta API (rejestracja, logowanie, tworzenie projektu i zadania, usuwanie). Endpointy sprawdź w dokumentacji API Vikunji (Swagger pod `/api/v1/docs`).
+1. `api_client/`: klasa klienta API (rejestracja, logowanie, tworzenie projektu i zadania, usuwanie). Endpointy sprawdź w dokumentacji API Vikunji (Swagger pod `http://localhost:3456/api/v1/docs`).
 2. `utils/`: generator losowych użytkowników (unikalny login i hasło generowane w teście, nic na sztywno).
 3. `tests/conftest.py`: fixtures
    - `api` (klient API),
