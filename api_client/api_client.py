@@ -5,11 +5,11 @@ class ApiClient:
     def __init__(self, playwright: Playwright):
         self.ctx = playwright.request.new_context(base_url="http://localhost:3456/")
 
-    def register(self,email,language,password,username):
-        return self.ctx.post("/register", data={"email":email, "language":language, "password":password, "username":username})
+    def register(self,email,password,username):
+        return self.ctx.post("/register", data={"email":email, "language":"english", "password":password, "username":username})
 
-    def login(self,password,totp_passcode,username):
-        return self.ctx.post("/login", data={"long_token":True, "password":password, "totp_passcode":totp_passcode, "username":username})
+    def login(self,password, username):
+        return self.ctx.post("/login", data={"long_token":True, "password":password, "username":username})
     
     def new_project(self,id,title):
         return self.ctx.put("/project", data={"id":id, "title": title})
@@ -25,10 +25,15 @@ class ApiClient:
 
 
 
+def test_login(playwright: Playwright):
+    request = ApiClient(playwright)
+    response = request.login("hardcore11","dominik21")
+    expect(response).to_be_ok()
+    assert response.status == 200
 
 def test_register_and_new_project(playwright: Playwright):
     request = ApiClient(playwright)
-    response = request.register("dominik@gg.com","english","hardcore11","dominik21")
+    response = request.register("dominik@gg.com","hardcore11","dominik21")
     expect(response).to_be_ok()
     assert response.status == 200
 
